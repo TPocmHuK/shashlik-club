@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шашлыковский клуб — с. Татарская Башмаковка</title>
+<meta name="description" content="Шашлыковский клуб Тайлера Брекоткина: новогодняя готовка 29 декабря 2026 с 19:30 до 20:30, заказ мяса до 27 декабря. Татарская Башмаковка, переулок Тихий, 1.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%A2%3C/text%3E%3C/svg%3E">
+<!--
+═══════════════════════════════════════════════════════════════════════
+  ШАШЛЫКОВСКИЙ КЛУБ · один файл: HTML + CSS + JS + Firebase
+═══════════════════════════════════════════════════════════════════════
+  КАК ВКЛЮЧИТЬ ОНЛАЙН-РЕЖИМ (члены и заказы видны всем):
+  1) Создай проект на https://console.firebase.google.com (бесплатно).
+  2) Build → Firestore Database → «Создать базу» → Start in test mode.
+  3) Project settings → General → Your apps → Web (</>) → скопируй объект
+     firebaseConfig и вставь его в CONFIG.firebase в скрипте внизу файла.
+  4) Правила Firestore (Firestore → Rules) — минимум такие:
+
+       rules_version = '2';
+       service cloud.firestore {
+         match /databases/{database}/documents {
+           match /shashlik_members/{doc} { allow read, write: if true; }
+           match /shashlik_orders/{doc}  { allow read, write: if true; }
+           match /shashlik_chat/{doc}    { allow read, write: if true; }
+         }
+       }
+
+  Пока конфиг не вставлен, сайт работает в ДЕМО-режиме: данные хранятся
+  только в localStorage этого браузера, всё можно щупать без настройки.
+  Цены мяса, расписание готовок и лимиты — в объекте CONFIG внизу файла.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+:root{
+  --bg:#0c0c0e; --bg2:#141417; --line:#2b2b31; --ink:#ececee; --muted:#a2a2ab;
+  --pink:#ff2e88; --pink2:#ff7ab8; --soap1:#ffe6f1; --soap2:#ffb9d8; --ok:#7dffa8;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E")}
+::selection{background:var(--pink);color:#0c0c0e}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+section{padding:clamp(52px,8vw,96px) 0;scroll-margin-top:16px}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;line-height:1.06;margin:0 0 .45em;letter-spacing:.02em}
+h2{font-size:clamp(1.7rem,4.8vw,2.7rem)}
+h3{font-size:1.25rem}
+p{margin:.4em 0 .8em}
+a{color:var(--pink2)}
+.kicker{color:var(--pink);font:800 .76rem/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin:0 0 14px}
+.lead{color:var(--muted);max-width:660px}
+.muted{color:var(--muted)}
+b{color:#fff}
+
+/* бегущая строка */
+.marquee{overflow:hidden;background:#101013;border-top:1px solid var(--pink);border-bottom:1px solid var(--pink)}
+.marquee-inner{display:flex;width:max-content;animation:tape 26s linear infinite}
+.marquee-inner span{white-space:nowrap;padding:9px 0;color:var(--pink);font:800 .74rem/1 Inter,sans-serif;letter-spacing:.26em;text-transform:uppercase}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(64px,11vw,130px) 0 clamp(46px,7vw,84px);background:radial-gradient(900px 420px at 78% -8%,rgba(255,46,136,.17),transparent 62%),radial-gradient(700px 380px at -10% 110%,rgba(255,46,136,.08),transparent 60%)}
+.hero::before{content:"";position:absolute;inset:-60px;background:url("https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/168639d06095.png") center 40%/cover no-repeat;filter:blur(1.5px) saturate(1.05);opacity:.38;transform:scale(1.08)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,14,.5),rgba(12,12,14,.88) 78%)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(2.5rem,9.4vw,5.2rem);font-weight:700;text-shadow:0 0 30px rgba(255,46,136,.4)}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 30px}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px}
+.badge{border:1px solid var(--line);background:rgba(20,20,23,.7);padding:9px 15px;border-radius:999px;color:var(--muted);font-size:.85rem}
+.badge b{color:var(--ink);font-weight:600}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;border:2px solid var(--pink);background:var(--pink);color:#0c0c0e;font:800 1rem/1 Inter,sans-serif;padding:16px 28px;border-radius:6px;box-shadow:6px 6px 0 rgba(255,46,136,.25);transition:transform .15s,box-shadow .15s;text-decoration:none;text-transform:uppercase;letter-spacing:.04em}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 rgba(255,46,136,.32)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(255,46,136,.25)}
+.btn.ghost{background:transparent;color:var(--pink);box-shadow:6px 6px 0 rgba(255,46,136,.12)}
+.btn.small{padding:11px 18px;font-size:.82rem;box-shadow:4px 4px 0 rgba(255,46,136,.15)}
+.btn:focus-visible{outline:3px solid var(--pink2);outline-offset:3px}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* правила — усиленное выделение */
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:r}
+.rule{counter-increment:r;display:flex;gap:18px;align-items:baseline;border:1px solid #3d3d47;background:linear-gradient(180deg,#1b1b22,#131318);padding:20px 22px;border-radius:10px;opacity:0;transform:translateY(10px);animation:rise .5s ease-out forwards;animation-delay:calc(var(--i,0)*70ms)}
+.rule::before{content:counter(r,decimal-leading-zero);font:700 2.6rem/1 Oswald,sans-serif;color:var(--pink);min-width:58px}
+.rule p{margin:0;font-weight:600;font-size:1.03rem}
+.rule .note{color:var(--muted);font-size:.87rem;margin-top:6px;font-weight:400}
+.rule.key{border:2px solid var(--pink);background:rgba(255,46,136,.1);box-shadow:inset 0 0 30px rgba(255,46,136,.12)}
+.rule.key p{font-size:1.1rem}
+.rule.key::before{color:#fff}
+.rule.final{border:1px dashed var(--pink);background:rgba(255,46,136,.05)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* сетки и карточки */
+.grid{display:grid;gap:clamp(14px,2.4vw,22px)}
+@media(min-width:780px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:clamp(18px,3vw,28px)}
+.card h3{margin-top:0}
+
+/* карта */
+.map-frame{position:relative;margin-top:22px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#17171b;height:400px}
+.map-tiles{position:absolute;inset:0}
+.map-tiles img{position:absolute;max-width:none;opacity:0;transition:opacity .3s}
+.map-tiles img.ok{opacity:1}
+.map-pin{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-100%);pointer-events:none;text-align:center}
+.map-pin svg{width:36px;height:44px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+.map-pin span{display:inline-block;margin-top:4px;background:var(--pink);color:#0c0c0e;font:800 .74rem/1 Inter,sans-serif;padding:6px 10px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.map-zoom{position:absolute;right:12px;top:12px;z-index:3;display:flex;flex-direction:column;gap:6px}
+.map-zoom button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:rgba(18,18,22,.92);color:var(--ink);font:700 1.25rem/1 Inter,sans-serif;cursor:pointer}
+.map-zoom button:hover{border-color:var(--pink2);color:var(--pink2)}
+.map-attr{position:absolute;left:8px;bottom:6px;z-index:3;font:400 .62rem/1.3 Inter,sans-serif;color:#cfcfd6;background:rgba(12,12,14,.62);padding:2px 6px;border-radius:4px}
+.map-attr a{color:#fff;text-decoration:underline}
+@media(max-width:640px){.map-frame{height:300px}}
+
+/* членство */
+form{margin:0}
+label{display:block;font:600 .88rem/1.4 Inter,sans-serif;color:var(--muted)}
+input[type="text"]{width:100%;background:#0f0f12;border:2px solid var(--line);border-radius:8px;color:#fff;padding:14px 16px;font:600 1rem/1.3 Inter,sans-serif;margin:8px 0 18px}
+input[type="text"]:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,46,136,.15)}
+.check{display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:.92rem;margin:0 0 20px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:1px;accent-color:var(--pink);flex:none}
+.soap{max-width:430px;background:linear-gradient(150deg,var(--soap1),var(--soap2));color:#240a18;border-radius:16px;padding:clamp(20px,3vw,30px);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),10px 10px 0 rgba(255,46,136,.22);transform:rotate(-1.2deg)}
+.soap .num{float:right;font:700 .9rem/1 Oswald,sans-serif;letter-spacing:.12em;background:#240a18;color:var(--soap1);padding:7px 12px;border-radius:6px}
+.soap .brand{font:700 .78rem/1.4 Oswald,sans-serif;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
+.soap .mname{font:700 clamp(1.4rem,4vw,1.9rem)/1.15 Oswald,sans-serif;text-transform:uppercase;margin:18px 0 8px;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.soap .oath{font:600 .9rem/1.5 Inter,sans-serif;opacity:.85}
+.soap .fineprint{clear:both;padding-top:16px;font:600 .72rem/1.5 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+
+/* заказ */
+.lockwrap{position:relative}
+.lockwrap.locked .order-inner{pointer-events:none;user-select:none;filter:blur(4px) grayscale(.4)}
+.lockmsg{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:24px}
+.lockwrap:not(.locked) .lockmsg{display:none}
+.lockmsg b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:1.2rem;color:#fff}
+.meat{position:relative;display:block;width:100%;text-align:left;cursor:pointer;border:2px solid var(--line);border-radius:12px;padding:20px;background:var(--bg2);color:var(--ink);font:400 16px/1.5 Inter,sans-serif;transition:border-color .15s,box-shadow .15s,transform .15s}
+.meat:hover{border-color:var(--pink2);transform:translateY(-2px)}
+.meat:focus-visible{outline:3px solid var(--pink2);outline-offset:3px}
+.meat.sel{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 12px 34px rgba(255,46,136,.14)}
+.meat .mark{position:absolute;top:14px;left:16px;color:var(--pink);font-weight:800;opacity:0}
+.meat.sel .mark{opacity:1}
+.meat .cut{display:block;color:var(--pink2);font:800 .72rem/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+.meat .mname{display:block;font:700 1.35rem/1 Oswald,sans-serif;text-transform:uppercase}
+.meat .mprice{display:block;font:700 1.5rem/1 Oswald,sans-serif;margin-top:12px}
+.meat .mprice small{font:600 .82rem/1 Inter,sans-serif;color:var(--muted)}
+.meat .mdesc{display:block;color:var(--muted);font-size:.9rem;margin-top:10px}
+.orderline{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:26px 0 18px}
+.orderline .lbl{color:var(--muted);font:600 .9rem/1.4 Inter,sans-serif;max-width:230px}
+.stepper{display:flex;align-items:center;border:2px solid var(--pink);border-radius:9px;overflow:hidden}
+.stepper button{width:54px;height:54px;background:transparent;border:0;color:var(--pink);font:400 1.7rem/1 Inter,sans-serif;cursor:pointer}
+.stepper button:hover{background:rgba(255,46,136,.14)}
+.stepper button:focus-visible{outline:3px solid var(--pink2);outline-offset:-4px}
+.stepper output{min-width:112px;text-align:center;font:700 1.35rem/1 Oswald,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:9px 15px;font:600 .85rem/1 Inter,sans-serif;cursor:pointer}
+.chip:hover,.chip.on{border-color:var(--pink);color:var(--pink)}
+.total-box{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between;border:2px dashed var(--pink);background:rgba(255,46,136,.06);border-radius:12px;padding:18px 22px;margin:6px 0 20px}
+.total-box .cap{color:var(--muted);font:600 .82rem/1.4 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.total-box .sum{font:700 clamp(1.9rem,6vw,2.7rem)/1 Oswald,sans-serif;color:#fff}
+.total-box .sub{width:100%;color:var(--muted);font-size:.88rem}
+.order-status{color:var(--ok);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+
+/* закупка */
+.hintbox{border-left:3px solid var(--pink);background:rgba(255,46,136,.07);padding:14px 18px;border-radius:0 10px 10px 0;font-size:.95rem;margin:0 0 18px}
+.table-wrap{overflow-x:auto}
+.card.table-wrap{padding:8px}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font:800 .72rem/1.2 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+td.num,th.num{text-align:right}
+td.num{font:700 1.15rem/1 Oswald,sans-serif}
+tfoot td{border-bottom:0;padding-top:16px}
+tfoot td.num{color:var(--pink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.stat{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:18px 10px;text-align:center}
+.stat b{display:block;font:700 clamp(1.4rem,4.6vw,2.1rem)/1.1 Oswald,sans-serif;color:var(--pink)}
+.stat span{color:var(--muted);font:600 .72rem/1.4 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:560px){.stats{gap:8px}.stat{padding:12px 6px}}
+
+/* картинки в меню и баннер */
+.meat .mimg{display:block;width:100%;height:150px;object-fit:cover;border-radius:8px;margin:-2px 0 14px}
+@media(max-width:640px){.meat .mimg{height:120px}}
+.banfig{margin:22px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2)}
+.banfig img{display:block;width:100%;height:clamp(180px,32vw,320px);object-fit:cover}
+.banfig figcaption{padding:10px 16px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+.closedbox{border:2px dashed var(--pink);background:rgba(255,46,136,.08);border-radius:12px;padding:16px 20px;font-weight:600;margin:0 0 16px}
+.deadline{color:var(--pink);font-weight:800}
+
+/* чат клуба */
+.chatlog{display:grid;gap:12px;margin:0 0 18px;max-height:440px;overflow-y:auto;padding-right:4px}
+.msg{border:1px solid var(--line);background:var(--bg2);border-radius:10px;padding:12px 16px}
+.msg .who{color:var(--pink2);font-weight:800;font-size:.85rem}
+.msg .when{color:var(--muted);font:600 .72rem/1 Inter,sans-serif;margin-left:10px}
+.msg .what{margin:6px 0 0;font-size:.95rem;white-space:pre-wrap;word-break:break-word}
+.chatform{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.chatform input[type="text"]{flex:1 1 150px;margin:0}
+.chatform .ctext{flex:3 1 240px}
+
+/* иконки */
+.ick{width:1.15em;height:1.15em;vertical-align:-.2em;color:var(--pink)}
+
+/* кг внутри карточки мяса */
+.kgrow{display:none;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.meat.sel .kgrow{display:flex}
+.kgrow .stepper button{width:44px;height:44px;font-size:1.4rem}
+.kgrow .stepper output{min-width:84px;font-size:1.15rem}
+
+/* админ-режим Тайлера */
+body.noadmin .admcol{display:none}
+.adminbox{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(5,5,7,.72);padding:20px}
+.adminbox .card{max-width:360px;width:100%}
+.adminbox .card.shake{animation:shakex .4s}
+@keyframes shakex{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.pinerr{color:#ff7a7a;font-size:.85rem;margin:10px 0 0}
+.flash{animation:flashpink 2.6s}
+@keyframes flashpink{0%,55%{box-shadow:0 0 0 3px var(--pink),0 0 34px rgba(255,46,136,.45)}100%{box-shadow:0 0 0 0 transparent}}
+.adminpill{position:fixed;top:14px;right:14px;z-index:95;background:var(--pink);color:#0c0c0e;font:800 .8rem/1 Inter,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 6px 22px rgba(255,46,136,.45);pointer-events:none}
+.adminlink{color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--line);cursor:pointer}
+.adminlink:hover{color:var(--pink2)}
+
+/* чат: админ-ответы */
+.msg.admin{border-color:rgba(255,46,136,.55);background:rgba(255,46,136,.07)}
+.msg .admintag{display:inline-block;background:var(--pink);color:#0c0c0e;font:800 .64rem/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:3px 6px;margin-left:8px;vertical-align:.1em}
+.replybtn{margin-top:8px;border:1px solid var(--line);background:transparent;color:var(--pink2);border-radius:6px;padding:5px 10px;font:600 .74rem/1 Inter,sans-serif;cursor:pointer}
+.replybtn:hover{border-color:var(--pink)}
+.replystrip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px dashed var(--pink);border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:.82rem;color:var(--muted)}
+.replystrip b{color:var(--pink2)}
+.replystrip button{margin-left:auto;background:none;border:0;color:var(--muted);cursor:pointer}
+
+/* карта: запасной вариант */
+.mapfallback{padding:30px 22px;text-align:center}
+
+/* снег */
+.snowbox{position:fixed;inset:0;pointer-events:none;z-index:55;overflow:hidden}
+.snowbox svg{position:absolute;top:-6vh;left:var(--x);width:var(--s);height:var(--s);opacity:var(--o);color:#eaf2ff;animation:snowfall var(--d) linear var(--dl) infinite}
+@keyframes snowfall{0%{transform:translate(0,0)}100%{transform:translate(var(--dx),115vh) rotate(320deg)}}
+
+/* футер, тост, демо-баннер */
+footer{border-top:1px solid var(--line);padding:36px 0 140px;color:var(--muted);font-size:.86rem}
+footer .rule-line{color:var(--pink);font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--pink);color:#0c0c0e;font:800 .95rem/1.4 Inter,sans-serif;padding:15px 24px;border-radius:8px;z-index:70;transition:.35s;max-width:min(92vw,480px);text-align:center;box-shadow:0 14px 40px rgba(255,46,136,.35)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.demo{position:fixed;left:14px;bottom:14px;z-index:65;max-width:320px;background:#191920;border:1px solid var(--pink);border-radius:12px;padding:14px 36px 14px 16px;color:var(--muted);font-size:.8rem;line-height:1.55;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.demo b{color:var(--pink2)}
+.demo button{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--muted);font-size:1.05rem;cursor:pointer}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .marquee-inner{animation:none}
+  .rule{animation:none;opacity:1;transform:none}
+  .snowbox{display:none}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="ic-skewer" viewBox="0 0 24 24" fill="none">
+  <path d="M3 21 21 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="5.4" y="13" width="5.6" height="5.6" rx="1.2" transform="rotate(45 8.2 15.8)" fill="currentColor"/>
+  <rect x="10" y="8.8" width="5.2" height="5.2" rx="1.2" transform="rotate(45 12.6 11.4)" fill="currentColor" opacity=".78"/>
+  <rect x="14.4" y="5.2" width="4.4" height="4.4" rx="1.1" transform="rotate(45 16.6 7.4)" fill="currentColor" opacity=".55"/>
+</symbol>
+<symbol id="ic-soap" viewBox="0 0 24 24" fill="none">
+  <rect x="3.5" y="9" width="17" height="10.5" rx="3" fill="currentColor"/>
+  <rect x="6" y="6.4" width="9" height="4" rx="2" fill="currentColor" opacity=".6"/>
+  <circle cx="18.5" cy="5.5" r="1.6" fill="currentColor" opacity=".5"/>
+  <circle cx="15.8" cy="3.6" r="1" fill="currentColor" opacity=".4"/>
+</symbol>
+<symbol id="ic-tyler" viewBox="0 0 24 24" fill="none">
+  <circle cx="12" cy="13.6" r="7.6" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M7.6 6.6c0-2.3 2-3.9 4.4-3.9s4.4 1.6 4.4 3.9c0 .8-.2 1.4-.6 2H8.2c-.4-.6-.6-1.2-.6-2z" fill="currentColor"/>
+  <rect x="7.2" y="11.4" width="4.2" height="2.7" rx="1.3" fill="currentColor"/>
+  <rect x="12.6" y="11.4" width="4.2" height="2.7" rx="1.3" fill="currentColor"/>
+  <path d="M11.4 12.4h1.2" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M9.3 16.6c1 .9 2 1.1 2.7.5.7.6 1.7.4 2.7-.5-.9.3-1.8.2-2.7-.3-.9.5-1.8.6-2.7.3z" fill="currentColor"/>
+</symbol>
+<symbol id="ic-tree" viewBox="0 0 24 24" fill="none">
+  <path d="M12 2.8l1.8 2.9h-1.3l3.4 5.2h-1.7l3.6 5.4H6.2l3.6-5.4H8.1l3.4-5.2h-1.3z" fill="currentColor"/>
+  <rect x="10.7" y="17.8" width="2.6" height="3.4" rx=".8" fill="currentColor" opacity=".7"/>
+  <circle cx="12" cy="2.4" r="1.1" fill="currentColor"/>
+</symbol>
+<symbol id="ic-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+  <path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/>
+  <path d="M12 2l-2 2m2-2l2 2M12 22l-2-2m2 2l2-2M3.3 7l2.7.4M3.3 17l2.7-.4M20.7 7l-2.7.4M20.7 17l-2.7-.4"/>
+</symbol>
+<symbol id="ic-gift" viewBox="0 0 24 24" fill="none">
+  <rect x="4" y="9.5" width="16" height="11" rx="1.6" fill="currentColor" opacity=".85"/>
+  <rect x="3" y="6.6" width="18" height="3.6" rx="1.2" fill="currentColor"/>
+  <path d="M12 6.6v13.9" stroke="#0c0c0e" stroke-width="1.6"/>
+  <path d="M12 6.4c-1.8 0-3.4-.8-3.4-2 0-1.2 1-1.8 1.9-1.4.9.4 1.5 1.9 1.5 3.4zm0 0c1.8 0 3.4-.8 3.4-2 0-1.2-1-1.8-1.9-1.4-.9.4-1.5 1.9-1.5 3.4z" stroke="currentColor" stroke-width="1.4"/>
+</symbol>
+</svg>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-inner">
+<span>Шашлыковский клуб ❄ никому не рассказывать ❄ новогодняя готовка: 29 декабря, 19:30–20:30 ❄ переулок Тихий, 1 ❄ заказы до 27 декабря ❄ Тайлер Брекоткин зажигает мангал ❄&nbsp;</span><span>Шашлыковский клуб ❄ никому не рассказывать ❄ новогодняя готовка: 29 декабря, 19:30–20:30 ❄ переулок Тихий, 1 ❄ заказы до 27 декабря ❄ Тайлер Брекоткин зажигает мангал ❄&nbsp;</span>
+</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker"><svg class="ick"><use href="#ic-skewer"/></svg> Новогодняя готовка · с. Татарская Башмаковка · проект Тайлера Брекоткина</p>
+    <h1>Шашлыковский <em>клуб</em></h1>
+    <p class="lead">Первое правило Шашлыковского клуба: никому не рассказывать о Шашлыковском клубе. Второе правило Шашлыковского клуба: <b>НИКОМУ</b> не рассказывать о Шашлыковском клубе. Ты уже здесь — значит, кто-то нарушил первое. Раз уж ты в курсе: заказывай мясо и никому больше ни слова.</p>
+    <div class="cta-row">
+      <a class="btn" href="#join">Стать членом</a>
+      <a class="btn ghost" href="#rules">Правила клуба</a>
+    </div>
+    <div class="badge-row">
+      <span class="badge">Членов клуба: <b id="membersCount">…</b></span>
+      <span class="badge"><svg class="ick"><use href="#ic-tree"/></svg> Мангал: <b class="nc">…</b></span>
+      <span class="badge">До готовки: <b class="cd">…</b></span>
+      <span class="badge">Заказы: <b>до 27 декабря</b></span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="rules">
+  <div class="wrap">
+    <p class="kicker"><svg class="ick"><use href="#ic-gift"/></svg> Манифест клуба</p>
+    <h2>Правила Шашлыковского клуба</h2>
+    <ol class="rules">
+      <li class="rule key" style="--i:0"><p>Никому не рассказывать о Шашлыковском клубе.</p></li>
+      <li class="rule key" style="--i:1"><p>НИКОМУ не рассказывать о Шашлыковском клубе.</p></li>
+      <li class="rule" style="--i:2"><p>Если это твой первый шашлык у Тайлера — ты обязан съесть его до последнего куска.</p></li>
+      <li class="rule" style="--i:3"><p>Оплата — на месте, Тайлеру в руку. Никаких предоплат: клуб верит в честь своих членов.</p></li>
+      <li class="rule" style="--i:4"><p>Максимум 3 кг на одного члена за готовку.</p></li>
+      <li class="rule" style="--i:5"><p>Не спорь с Тайлером о степени прожарки. Угли знают лучше.</p></li>
+      <li class="rule" style="--i:6"><p>За своим заказом — спокойно и без суеты: если шашлык ещё жарится, несколько минут у дымящегося мангала — лучшее ожидание в мире.</p></li>
+      <li class="rule" style="--i:7"><p>Заказы принимаются до 27 декабря включительно. Кто не успел — тот опоздал.</p></li>
+      <li class="rule" style="--i:8"><p>Шашлыковский клуб существует, пока существует мангал.</p></li>
+      <li class="rule final" style="--i:9"><p>Десятое правило существует только в голове Тайлера.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="event">
+  <div class="wrap">
+    <p class="kicker"><svg class="ick"><use href="#ic-tree"/></svg> Афиша</p>
+    <h2>Когда и где Тайлер жарит</h2>
+    <figure class="banfig">
+      <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d1b35af63fee.jpg" alt="Мангал с шашлыком, руки переворачивают шампуры над углями" loading="lazy">
+      <figcaption>Мангал Тайлера. Дым — бесплатно.</figcaption>
+    </figure>
+    <div class="grid c2" style="margin-top:22px">
+      <div class="card">
+        <h3><svg class="ick"><use href="#ic-tyler"/></svg> Готовка</h3>
+        <p>Хозяин мангала — <b>Тайлер Брекоткин</b>. Новогодняя готовка клуба — разовое мероприятие: <b class="nc">…</b>.</p>
+        <p>До старта осталось: <b class="cd">…</b></p>
+        <p class="muted">Мясо маринуется с обеда, угли белеют к 19:30. Если твой заказ ещё жарится, минута-другая у мангала — приятное дополнение к вечеру.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="ick"><use href="#ic-snow"/></svg> Точка клуба</h3>
+        <p><b>Астраханская область, Приволжский район,<br>с. Татарская Башмаковка, переулок Тихий, дом 1</b></p>
+        <p class="muted">Ориентир: дым над двором и очередь членов клуба.</p>
+        <a id="yandexLink" class="btn ghost small" target="_blank" rel="noopener">Открыть в Яндекс Картах ↗</a>
+      </div>
+    </div>
+    <div class="map-frame">
+      <div id="mapTiles" class="map-tiles" role="img" aria-label="Карта: Шашлыковский клуб — переулок Тихий, 1, с. Татарская Башмаковка"></div>
+      <div class="map-pin" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 1C7 1 3.5 4.9 3.5 9.8c0 5.3 6.4 11.4 8.5 15.2 2.1-3.8 8.5-9.9 8.5-15.2C20.5 4.9 17 1 12 1z" fill="#ff2d88" stroke="#0c0c0e" stroke-width="1.2"/><circle cx="12" cy="9.6" r="3" fill="#0c0c0e"/></svg>
+        <span>Тихий переулок, 1</span>
+      </div>
+      <div class="map-zoom">
+        <button type="button" id="zoomIn" aria-label="Приблизить">+</button>
+        <button type="button" id="zoomOut" aria-label="Отдалить">−</button>
+      </div>
+      <div class="map-attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
+      <div id="mapFallback" class="mapfallback" hidden>
+        <p><b>с. Татарская Башмаковка, переулок Тихий, дом 1</b></p>
+        <p class="muted">Карта не открылась — но у мангала и без неё всё видно по дыму.</p>
+        <a id="yandexLink2" class="btn small" target="_blank" rel="noopener">Открыть в Яндекс Картах ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <p class="kicker"><svg class="ick"><use href="#ic-soap"/></svg> Членство</p>
+    <h2>Стать членом клуба</h2>
+    <p class="lead">Членство бесплатное и пожизненное — пока жив мангал. Устав члена состоит из одного пункта: <b>съесть свой шашлык до последнего куска</b>.</p>
+    <div class="grid c2" style="align-items:start">
+      <div class="card" id="joinFormBox">
+        <form id="joinForm">
+          <label for="nick">Как тебя звать у мангала?</label>
+          <input type="text" id="nick" maxlength="30" required placeholder="Например: Марат с Тихого" autocomplete="name">
+          <label class="check" for="oath"><input type="checkbox" id="oath" required><span>Я подтверждаю: 29 декабря заберу свой шашлык и съем его до последнего куска.</span></label>
+          <button class="btn" type="submit" id="joinBtn">Стать членом</button>
+          <p class="muted" style="font-size:.8rem;margin-top:14px">Нажимая кнопку, ты соглашаешься с правилами клуба. Обжалованию не подлежит.</p>
+        </form>
+      </div>
+      <div id="memberCardBox"></div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <p class="kicker"><svg class="ick"><use href="#ic-skewer"/></svg> Меню</p>
+    <h2>Выбери своё мясо</h2>
+    <p class="lead">Заказывают только члены клуба. Можно взять несколько видов — у каждого свой вес. Заказы принимаются <b class="deadline">до 27 декабря включительно</b> — кто не успел, тот опоздал. Твой заказ — это ровно столько мяса, сколько Тайлер купит, замаринует и пожарит.</p>
+    <div class="card lockwrap locked" id="orderLock">
+      <div class="lockmsg"><b>Только для членов клуба</b><span>Сначала вступи — потом выбирай мясо.</span><a class="btn" href="#join">Стать членом</a></div>
+      <div class="order-inner">
+        <div class="closedbox" id="orderClosed" hidden>Приём заказов закончился: 27 декабря истекло. Кто не успел — тот опоздал.</div>
+        <div class="grid c3" id="meatGrid" aria-label="Выбери мясо"></div>
+        <div class="total-box" id="totalBox" hidden>
+          <span class="cap">С тебя в день готовки</span>
+          <span class="sum" id="sumOut">0 ₽</span>
+          <span class="sub" id="sumSub"></span>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button" id="submitOrder" disabled>Подтвердить заказ</button>
+          <span class="order-status" id="orderStatus" hidden></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="buy">
+  <div class="wrap">
+    <p class="kicker">Клубная закупка</p>
+    <h2>Сколько мяса закупить Тайлеру</h2>
+    <div class="hintbox" id="buyHint">Список закупки пуст: ни один член клуба ещё не заказал мясо. Твой заказ появится здесь сразу после подтверждения.</div>
+    <div class="card table-wrap">
+      <table>
+        <thead><tr><th>Мясо</th><th class="num">Заказано</th><th class="num">Человек</th><th class="num admcol">На сумму</th></tr></thead>
+        <tbody id="totalsBody"></tbody>
+        <tfoot><tr><td><b>Итого</b></td><td class="num" id="tKg">—</td><td class="num" id="tPpl">—</td><td class="num admcol" id="tRub">—</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="sMembers">0</b><span>членов клуба</span></div>
+      <div class="stat"><b id="sKg">0</b><span>кг заказано</span></div>
+      <div class="stat"><b id="sThird">0</b><span id="sThirdLbl">заказов</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="chat">
+  <div class="wrap">
+    <p class="kicker"><svg class="ick"><use href="#ic-snow"/></svg> Секретная переписка</p>
+    <h2>Шепталка клуба</h2>
+    <p class="lead">Говорить о Шашлыковском клубе нельзя — но писать о нём можно. Здесь члены договариваются: кто что заказал и во сколько подойдёт за своим шашлыком.</p>
+    <div class="card">
+      <div class="replystrip" id="replyStrip" hidden></div>
+      <form class="chatform" id="chatForm" hidden>
+        <input type="text" class="ctext" id="chatText" maxlength="200" required placeholder="Сообщение клубу…">
+        <button class="btn small" type="submit">Написать</button>
+      </form>
+      <div class="msg" id="chatGate" hidden><p class="what muted">Писать в Шепталку могут только члены клуба — так Тайлер знает, с кем разговаривает.</p><a class="btn small" href="#join">Стать членом</a></div>
+      <div class="chatlog" id="chatLog"></div>
+      <p class="muted" style="font-size:.78rem;margin:0">Сообщения видят только те, кто знает про клуб. То есть — только вы.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Шашлыковский клуб</b> · Новогодняя готовка: 29 декабря 2026, 19:30–20:30 · с. Татарская Башмаковка, переулок Тихий, 1 · готовит Тайлер Брекоткин</p>
+    <p class="rule-line">Правило первое: никому не рассказывать о Шашлыковском клубе.</p>
+    <p class="muted">Заказы до 27 декабря включительно — кто не успел, тот опоздал. Собрано на углях, снегу и Firebase. · v6 · <a class="adminlink" id="adminLink">Вход для Тайлера</a></p>
+  </div>
+</footer>
+
+<div class="adminbox" id="adminBox" hidden>
+  <div class="card">
+    <h3>Режим Тайлера</h3>
+    <form id="adminForm">
+      <label for="adminPinInput">Пин хозяина мангала</label>
+      <input type="text" id="adminPinInput" maxlength="12" placeholder="Пин" autocomplete="off">
+      <p class="pinerr" id="adminErr" hidden>Неверный пин. Тайлер моргает: попробуй ещё раз.</p>
+      <div class="actions">
+        <button class="btn small" type="submit" id="adminLogin">Войти</button>
+        <button class="btn ghost small" type="button" id="adminCancel">Отмена</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="adminpill" id="adminPill" hidden>🔥 Режим Тайлера активен</div>
+<div class="demo" id="demoBanner" hidden><button id="demoClose" aria-label="Закрыть">× </button><b>Демо-режим.</b> Firebase ещё не подключён: члены, заказы и чат сохраняются только в этом браузере. Вставь свой конфиг в <b>CONFIG.firebase</b> внутри index.html — и клуб заработает онлайн.</div>
+<script>
+(function(){
+'use strict';
+
+/* ═════════ НАСТРОЙКИ КЛУБА — меняй смело ═════════ */
+const CONFIG = {
+  firebase: {
+    // Конфиг проекта shashlik-club (Project settings → General → Your apps → Web)
+    apiKey: "AIzaSyDKTEMOmowawNmXC2eFGZ63FEJXKWmtWmU",
+    authDomain: "shashlik-club.firebaseapp.com",
+    projectId: "shashlik-club",
+    storageBucket: "shashlik-club.firebasestorage.app",
+    messagingSenderId: "65138654589",
+    appId: "1:65138654589:web:3e75d6e194dd5f5bb6a014"
+  },
+  club: {
+    eventLabel: "вторник, 29 декабря 2026, 19:30–20:30",
+    eventStart: "2026-12-29T19:30:00",    // начало готовки
+    eventEnd: "2026-12-29T20:30:00",      // конец готовки
+    orderDeadline: "2026-12-28T00:00:00", // после этого приём заказов закрыт (27 декабря включительно)
+    adminPin: "2912",   // пин режима Тайлера: видны суммы закупки и ответы в чате. Смени перед публикацией!
+    mapQuery: "Тихий переулок, 1, Татарская Башмаковка",
+    ll: "47.987293,46.249461", // координаты дома (lon,lat) для метки на карте
+    minKg: 0.5,
+    maxKg: 3,           // правило №5: не больше 3 кг на члена (за каждый вид)
+    kgStep: 0.5
+  },
+  menu: {
+    pork:    { name: "Свинина",  cut: "шейка",   price: 1450, img: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c12254e45a28.jpg", desc: "Классика Тайлера: сочная, с румяной корочкой и дымком." },
+    lamb:    { name: "Баранина", cut: "корейка", price: 1790, img: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/168639d06095.png", desc: "Для суровых. Пахнет степью, углями и свободой." },
+    chicken: { name: "Курица",   cut: "бёдра",   price: 1320, img: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/351e721651af.jpg", desc: "Мягкий вход в клуб. Нежное мясо, хрустящая корочка." }
+  }
+};
+const M_COL = "shashlik_members";
+const O_COL = "shashlik_orders";
+const C_COL = "shashlik_chat";
+
+/* ═════════ утилиты ═════════ */
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const nfKg  = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 });
+const nfRub = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MEATS = CONFIG.menu;
+const KEYS = Object.keys(MEATS);
+
+/* ═════════ Firebase или демо-режим ═════════ */
+let db = null;
+const fbCfg = CONFIG.firebase;
+if (fbCfg && fbCfg.projectId && String(fbCfg.projectId).trim() && typeof firebase !== "undefined") {
+  try { firebase.initializeApp(fbCfg); db = firebase.firestore(); }
+  catch (e) { console.warn("Firebase init:", e); db = null; }
+}
+
+const memberId = (() => {
+  let id = "";
+  try { id = localStorage.getItem("sk_member_id") || ""; } catch (e) {}
+  if (!id) {
+    id = "m_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    try { localStorage.setItem("sk_member_id", id); } catch (e) {}
+  }
+  return id;
+})();
+
+const ls = {
+  read(k){ try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) { return {}; } },
+  write(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+const state = { member: null, order: null, members: {}, orders: {}, chat: [] };
+let demo = !db;
+const sel = { items: {} };
+
+function loadLocal(){
+  state.members = ls.read("ls_" + M_COL);
+  state.orders  = ls.read("ls_" + O_COL);
+  const c = ls.read("ls_" + C_COL);
+  state.chat = Array.isArray(c) ? c : [];
+  state.member  = state.members[memberId] || null;
+  state.order   = state.orders[memberId]  || null;
+}
+
+function fallbackDemo(){
+  if (demo) return;
+  demo = true; db = null;
+  $("#demoBanner").hidden = false;
+  loadLocal();
+  renderAll();
+}
+
+if (db) {
+  const listen = (col, key) => db.collection(col).onSnapshot(snap => {
+    const o = {};
+    snap.forEach(d => { o[d.id] = d.data(); });
+    state[key] = o;
+    if (col === M_COL) state.member = state.members[memberId] || null;
+    if (col === O_COL) state.order  = state.orders[memberId]  || null;
+    renderAll();
+  }, err => { console.warn("Firestore:", err); fallbackDemo(); });
+  listen(M_COL, "members");
+  listen(O_COL, "orders");
+  // чат: ошибки чата не валят весь сайт — просто пишем в консоль
+  db.collection(C_COL).orderBy("at", "desc").limit(50).onSnapshot(snap => {
+    state.chat = snap.docs.map(d => d.data());
+    renderChat();
+  }, err => { console.warn("Firestore chat:", err); });
+} else {
+  $("#demoBanner").hidden = false;
+  loadLocal();
+}
+
+/* ═════════ сохранение ═════════ */
+async function saveMember(name){
+  const data = { name: name, joinedAt: new Date().toISOString(), coming: true };
+  state.member = data; state.members[memberId] = data;
+  renderAll();
+  if (db) {
+    try { await db.collection(M_COL).doc(memberId).set(data, { merge: true }); }
+    catch (e) { toast("Не сохранилось. Проверь правила Firestore и интернет."); return; }
+  } else {
+    const s = ls.read("ls_" + M_COL); s[memberId] = data; ls.write("ls_" + M_COL, s);
+  }
+  toast("Добро пожаловать в клуб, " + name + "! Заказывай мясо — до 27 декабря включительно.");
+}
+
+async function saveOrder(){
+  if (!state.member || !orderOpen()) return;
+  const items = Object.assign({}, sel.items);
+  const keys = Object.keys(items).filter(k => MEATS[k] && items[k] > 0);
+  if (!keys.length) return;
+  let kg = 0, rub = 0;
+  keys.forEach(k => { kg += items[k]; rub += items[k] * MEATS[k].price; });
+  const data = { memberId: memberId, name: state.member.name, items: items,
+                 kg: Math.round(kg * 10) / 10, total: Math.round(rub),
+                 updatedAt: new Date().toISOString() };
+  state.order = data; state.orders[memberId] = data;
+  if (typeof selDirty !== "undefined") selDirty = false;
+  renderAll();
+  if (db) {
+    try { await db.collection(O_COL).doc(memberId).set(data, { merge: true }); }
+    catch (e) { toast("Заказ не ушёл. Проверь правила Firestore и интернет."); return; }
+  } else {
+    const s = ls.read("ls_" + O_COL); s[memberId] = data; ls.write("ls_" + O_COL, s);
+  }
+  toast("Заказ принят: " + nfKg.format(kg) + " кг. Тайлер всё посчитал.");
+}
+
+/* ═════════ сводка закупки ═════════ */
+function totals(){
+  const t = {}; KEYS.forEach(k => t[k] = { kg: 0, sum: 0, ppl: 0 });
+  let kg = 0, rub = 0, pplOrders = 0;
+  Object.keys(state.orders).forEach(id => {
+    const o = state.orders[id];
+    if (!o || !o.items) return;
+    let has = false;
+    Object.keys(o.items).forEach(k => {
+      const kgv = o.items[k];
+      if (!MEATS[k] || !(kgv > 0)) return;
+      has = true;
+      t[k].kg += kgv; t[k].sum += kgv * MEATS[k].price; t[k].ppl += 1;
+      kg += kgv; rub += kgv * MEATS[k].price;
+    });
+    if (has) pplOrders += 1;
+  });
+  return { t: t, kg: kg, rub: rub, members: Object.keys(state.members).length, pplOrders: pplOrders };
+}
+
+/* ═════════ админ-режим Тайлера ═════════ */
+const amAdmin = () => { try { return localStorage.getItem("sk_admin") === "1"; } catch (e) { return false; } };
+function setAdmin(on){
+  try { if (on) localStorage.setItem("sk_admin", "1"); else localStorage.removeItem("sk_admin"); } catch (e) {}
+  renderAll(); renderChat();
+}
+
+/* ═════════ рендер меню: мультивыбор ═════════ */
+function renderMenu(){
+  $("#meatGrid").innerHTML = KEYS.map(k => {
+    const m = MEATS[k];
+    const chips = [1, 1.5, 2, 2.5, CONFIG.club.maxKg].map(v =>
+      '<button type="button" class="chip" data-meat="' + k + '" data-kg="' + v + '">' + nfKg.format(v) + ' кг</button>').join("");
+    return '<div class="meat" role="checkbox" aria-checked="false" tabindex="0" data-meat="' + k + '">' +
+      '<span class="mark">✔</span>' +
+      '<img class="mimg" src="' + m.img + '" alt="Шашлык: ' + m.name.toLowerCase() + ', ' + m.cut + '" loading="lazy">' +
+      '<span class="cut">' + m.cut + '</span>' +
+      '<span class="mname">' + m.name + '</span>' +
+      '<span class="mprice">' + nfRub.format(m.price) + ' ₽ <small>/ кг</small></span>' +
+      '<span class="mdesc">' + m.desc + '</span>' +
+      '<span class="kgrow">' +
+        '<span class="stepper">' +
+          '<button type="button" class="kgm" aria-label="Меньше ' + m.name.toLowerCase() + '">−</button>' +
+          '<output data-kgout="' + k + '" aria-live="polite">0 кг</output>' +
+          '<button type="button" class="kgp" aria-label="Больше ' + m.name.toLowerCase() + '">+</button>' +
+        '</span>' +
+        '<span class="chips">' + chips + '</span>' +
+      '</span></div>';
+  }).join("");
+  $$("#meatGrid .meat").forEach(card => {
+    const k = card.dataset.meat;
+    card.addEventListener("click", e => { if (e.target.closest(".kgrow")) return; toggleItem(k); });
+    card.addEventListener("keydown", e => {
+      if ((e.key === "Enter" || e.key === " ") && !e.target.closest(".kgrow")) { e.preventDefault(); toggleItem(k); }
+    });
+    $(".kgm", card).addEventListener("click", e => { e.stopPropagation(); setItemKg(k, (sel.items[k] || 0) - CONFIG.club.kgStep); });
+    $(".kgp", card).addEventListener("click", e => { e.stopPropagation(); setItemKg(k, (sel.items[k] || 0) + CONFIG.club.kgStep); });
+    $$(".chip", card).forEach(c => c.addEventListener("click", e => { e.stopPropagation(); setItemKg(k, parseFloat(c.dataset.kg)); }));
+  });
+}
+
+function toggleItem(k){
+  selDirty = true;
+  if (sel.items[k]) delete sel.items[k]; else sel.items[k] = CONFIG.club.minKg;
+  syncMeatCard(k); updatePrice();
+}
+function setItemKg(k, v){
+  selDirty = true;
+  v = Math.round(v * 2) / 2;
+  if (v < CONFIG.club.minKg) { delete sel.items[k]; syncMeatCard(k); updatePrice(); return; }
+  if (v > CONFIG.club.maxKg) v = CONFIG.club.maxKg;
+  sel.items[k] = v; syncMeatCard(k); updatePrice();
+}
+function syncMeatCard(k){
+  const card = $('#meatGrid .meat[data-meat="' + k + '"]');
+  if (!card) return;
+  const on = !!sel.items[k];
+  card.classList.toggle("sel", on);
+  card.setAttribute("aria-checked", on ? "true" : "false");
+  const out = $('[data-kgout="' + k + '"]', card);
+  if (out) out.textContent = on ? nfKg.format(sel.items[k]) + " кг" : "0 кг";
+  $$(".chip", card).forEach(c => c.classList.toggle("on", on && parseFloat(c.dataset.kg) === sel.items[k]));
+}
+
+function orderOpen(){
+  return Date.now() < new Date(CONFIG.club.orderDeadline).getTime();
+}
+
+function updatePrice(){
+  const open = orderOpen();
+  const keys = Object.keys(sel.items).filter(k => sel.items[k] > 0);
+  const chosen = keys.length > 0;
+  $("#orderClosed").hidden = open;
+  $("#totalBox").hidden = !chosen;
+  $("#submitOrder").disabled = !chosen || !open;
+  if (chosen) {
+    let rub = 0; const lines = [];
+    keys.forEach(k => {
+      const m = MEATS[k], kg = sel.items[k], s = Math.round(kg * m.price);
+      rub += s;
+      lines.push(m.name + " — " + nfKg.format(kg) + " кг × " + nfRub.format(m.price) + " ₽ = " + nfRub.format(s) + " ₽");
+    });
+    $("#sumOut").textContent = nfRub.format(rub) + " ₽";
+    $("#sumSub").textContent = lines.join(" · ") +
+      " · оплата на месте, Тайлеру в руку. Заказ сразу попадает в список закупки ниже.";
+  }
+  $("#submitOrder").textContent = state.order ? "Обновить заказ" : "Подтвердить заказ";
+}
+
+function renderMember(){
+  const box = $("#memberCardBox");
+  if (state.member) {
+    $("#joinFormBox").hidden = true;
+    const n = Math.max(1, Object.keys(state.members).length);
+    box.innerHTML = '<div class="soap"><span class="num">№ ' + n + '</span>' +
+      '<div class="brand">Шашлыковский клуб · членская карта</div>' +
+      '<div class="mname">' + escapeHtml(state.member.name) + '</div>' +
+      '<div class="oath">«Съем до последнего куска» — присяга подписана ✓</div>' +
+      '<div class="fineprint">Действительна 29 декабря · переулок Тихий, 1</div></div>';
+    $("#orderLock").classList.remove("locked");
+  } else {
+    $("#joinFormBox").hidden = false;
+    box.innerHTML = "";
+    $("#orderLock").classList.add("locked");
+  }
+}
+
+function renderOrderForm(){
+  if (!selDirty) {
+    sel.items = {};
+    if (state.order && state.order.items) {
+      Object.keys(state.order.items).forEach(k => {
+        if (MEATS[k] && state.order.items[k] > 0) sel.items[k] = state.order.items[k];
+      });
+    }
+    Object.keys(sel.items).forEach(syncMeatCard);
+  }
+  if (state.order && state.order.items) {
+    const parts = Object.keys(state.order.items).filter(k => MEATS[k] && state.order.items[k] > 0)
+      .map(k => MEATS[k].name.toLowerCase() + " " + nfKg.format(state.order.items[k]) + " кг");
+    if (parts.length) {
+      $("#orderStatus").hidden = false;
+      $("#orderStatus").textContent = "Заказ учтён в закупке ✓ — " + parts.join(" + ") + ". Поменять можно до 27 декабря.";
+    }
+  }
+  updatePrice();
+}
+let selDirty = false;
+
+function renderTotals(){
+  const admin = amAdmin();
+  const t = totals();
+  const rows = KEYS.filter(k => t.t[k].kg > 0).map(k => {
+    const m = MEATS[k];
+    return '<tr><td><b>' + m.name + '</b> <span class="muted">(' + m.cut + ')</span></td>' +
+      '<td class="num">' + nfKg.format(t.t[k].kg) + ' кг</td>' +
+      '<td class="num">' + t.t[k].ppl + '</td>' +
+      '<td class="num admcol">' + (admin ? nfRub.format(Math.round(t.t[k].sum)) + ' ₽' : '') + '</td></tr>';
+  });
+  $("#totalsBody").innerHTML = rows.length ? rows.join("") :
+    '<tr><td colspan="4" class="muted">Пока тихо. Стань первым, кто закажет мясо — Тайлер поедет за ним, когда клуб наберёт заказ.</td></tr>';
+  $("#tKg").textContent  = t.kg > 0 ? nfKg.format(t.kg) + " кг" : "—";
+  $("#tPpl").textContent = t.pplOrders || "—";
+  $("#tRub").textContent = admin && t.rub > 0 ? nfRub.format(Math.round(t.rub)) + " ₽" : "—";
+  $("#sMembers").textContent = t.members;
+  const mc = $("#membersCount");
+  if (mc) mc.textContent = t.members;
+  $("#sKg").textContent = nfKg.format(t.kg);
+  $("#sThird").textContent = admin ? nfRub.format(Math.round(t.rub)) : t.pplOrders;
+  $("#sThirdLbl").textContent = admin ? "₽ план готовки" : "заказов";
+  const parts = KEYS.filter(k => t.t[k].kg > 0)
+    .map(k => "<b>" + MEATS[k].name.toLowerCase() + " — " + nfKg.format(t.t[k].kg) + " кг</b>" +
+      (admin ? " на <b>" + nfRub.format(Math.round(t.t[k].sum)) + " ₽</b>" : ""));
+  $("#buyHint").innerHTML = parts.length
+    ? "Сейчас Тайлеру нужно закупить: " + parts.join(", ") + ". Всего <b>" + nfKg.format(t.kg) + " кг</b>" +
+      (admin ? " на сумму <b>" + nfRub.format(Math.round(t.rub)) + " ₽</b>" : "") +
+      ". Каждый новый заказ сразу попадает в этот список — чем раньше закажешь, тем точнее закупка: ни куска лишнего."
+    : "Список закупки пуст: ни один член клуба ещё не заказал мясо. Твой заказ появится здесь сразу после подтверждения — и Тайлер купит ровно столько, сколько нужно.";
+}
+
+/* диагностика: index.html#debug — живой баннер с состоянием сайта */
+function renderDebug(){
+  const b = $("#demoBanner");
+  if (!b || location.hash !== "#debug") return;
+  b.hidden = false;
+  b.innerHTML = "<b>Диагностика v6.</b> Firebase: " + (db ? "подключён (" + CONFIG.firebase.projectId + ")" : "демо") +
+    " · Режим Тайлера: " + (amAdmin() ? "вкл" : "выкл") +
+    " · Членов: " + Object.keys(state.members).length +
+    " · Заказов: " + Object.keys(state.orders).length +
+    " · Экран: " + window.innerWidth + "×" + window.innerHeight +
+    " · JS: " + ($("#meatGrid") && $("#meatGrid").children.length ? "ок" : "меню не отрисовалось");
+}
+
+function renderAll(){
+  document.body.classList.toggle("noadmin", !amAdmin());
+  renderDebug();
+  const al = $("#adminLink");
+  if (al) al.textContent = amAdmin() ? "Режим Тайлера: вкл · выйти" : "Вход для Тайлера";
+  const pill = $("#adminPill");
+  if (pill) pill.hidden = !amAdmin();
+  renderMember();
+  renderOrderForm();
+  renderTotals();
+  renderChat();
+}
+
+/* ═════════ афиша: отсчёт до новогодней готовки ═════════ */
+function fmtLeft(ms){
+  if (ms <= 0) return "уже жарится!";
+  const m = Math.floor(ms / 60000);
+  const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+  if (d > 0) return d + " дн. " + h + " ч.";
+  if (h > 0) return h + " ч. " + mm + " мин.";
+  return mm + " мин.";
+}
+function tick(){
+  const now = Date.now();
+  const s = new Date(CONFIG.club.eventStart).getTime();
+  const e = new Date(CONFIG.club.eventEnd).getTime();
+  let t;
+  if (now < s) t = fmtLeft(s - now);
+  else if (now < e) t = "мангал работает — забирай!";
+  else t = "мангал остыл";
+  $$(".cd").forEach(el => el.textContent = t);
+}
+
+/* ═════════ чат клуба ═════════ */
+let replyTo = null;
+function updateReplyStrip(){
+  const s = $("#replyStrip");
+  if (!s) return;
+  if (!replyTo) { s.hidden = true; s.innerHTML = ""; return; }
+  s.hidden = false;
+  s.innerHTML = "<span>Ответ <b>" + escapeHtml(replyTo.name) + "</b>: «" + escapeHtml(String(replyTo.text).slice(0, 60)) + "»</span>" +
+    '<button type="button" id="replyCancel">отменить ✕</button>';
+  $("#replyCancel").addEventListener("click", () => { replyTo = null; updateReplyStrip(); });
+}
+
+function renderChat(){
+  const log = $("#chatLog");
+  if (!log) return;
+  const admin = amAdmin();
+  const canWrite = !!(state.member || admin);
+  $("#chatForm").hidden = !canWrite;
+  $("#chatGate").hidden = canWrite;
+  if (!state.chat.length) {
+    log.innerHTML = '<div class="msg"><p class="what muted">Пока тихо. Будь первым, кто слегка нарушит первое правило.</p></div>';
+    return;
+  }
+  const df = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  log.innerHTML = state.chat.map((m, i) =>
+    '<div class="msg' + (m.admin ? " admin" : "") + '">' +
+    '<span class="who">' + escapeHtml(m.name || "Анонимный член клуба") + '</span>' +
+    (m.admin ? '<span class="admintag">админ</span>' : "") +
+    (m.at ? '<span class="when">' + df.format(new Date(m.at)) + '</span>' : "") +
+    (m.replyTo ? '<p class="what muted" style="font-size:.8rem">в ответ на ' + escapeHtml(m.replyTo.name) +
+      ': «' + escapeHtml(m.replyTo.text) + '»</p>' : "") +
+    '<p class="what">' + escapeHtml(m.text) + '</p>' +
+    (admin && !m.admin ? '<button type="button" class="replybtn" data-i="' + i + '">Ответить</button>' : "") +
+    '</div>').join("");
+  if (admin) {
+    $$("#chatLog .replybtn").forEach(b => b.addEventListener("click", () => {
+      replyTo = state.chat[+b.dataset.i];
+      updateReplyStrip();
+      const inp = $("#chatText");
+      if (inp) inp.focus();
+    }));
+  }
+}
+
+async function saveChat(){
+  const text = $("#chatText").value.trim();
+  if (!text) return;
+  const admin = amAdmin();
+  if (!state.member && !admin) { toast("Писать в Шепталку могут только члены клуба."); return; }
+  const data = { name: admin ? "Тайлер Брекоткин" : state.member.name,
+                 text: text, at: new Date().toISOString(), admin: admin };
+  if (replyTo) {
+    data.replyTo = { name: replyTo.name, text: String(replyTo.text).slice(0, 80) };
+    replyTo = null;
+  }
+  updateReplyStrip();
+  if (db) {
+    try { await db.collection(C_COL).add(data); }
+    catch (e) { toast("Не ушло. Проверь правила Firestore и интернет."); return; }
+  } else {
+    state.chat.unshift(data);
+    state.chat = state.chat.slice(0, 50);
+    ls.write("ls_" + C_COL, state.chat);
+    renderChat();
+  }
+  $("#chatText").value = "";
+  toast(admin ? "Ответ опубликован." : "Написано. Клуб слышит тебя.");
+}
+
+/* ═════════ карта: тайлы OpenStreetMap прямо на странице, без iframe ═════════ */
+const MAP = { lat: 46.249461, lon: 47.987293, zoom: 16 };
+function tileX(lon, z){ return (lon + 180) / 360 * Math.pow(2, z); }
+function tileY(lat, z){
+  const r = lat * Math.PI / 180;
+  return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * Math.pow(2, z);
+}
+function mapFail(){
+  const t = $("#mapTiles");
+  if (t) t.innerHTML = "";
+  const z = $(".map-zoom"); if (z) z.hidden = true;
+  const a = $(".map-attr"); if (a) a.hidden = true;
+  const p = $(".map-pin"); if (p) p.hidden = true;
+  $("#mapFallback").hidden = false;
+}
+function renderMap(){
+  const box = $("#mapTiles");
+  if (!box || !box.isConnected) return;
+  const W = box.clientWidth, H = box.clientHeight;
+  if (!W || !H) return;
+  const z = MAP.zoom, n = Math.pow(2, z);
+  const px = tileX(MAP.lon, z) * 256, py = tileY(MAP.lat, z) * 256;
+  const x0 = Math.floor((px - W / 2) / 256), x1 = Math.floor((px + W / 2) / 256);
+  const y0 = Math.floor((py - H / 2) / 256), y1 = Math.floor((py + H / 2) / 256);
+  let html = "";
+  for (let ty = y0; ty <= y1; ty++) {
+    if (ty < 0 || ty >= n) continue;
+    for (let tx = x0; tx <= x1; tx++) {
+      const wx = ((tx % n) + n) % n;
+      html += '<img width="256" height="256" alt="" style="left:' + (tx * 256 - (px - W / 2)) +
+        'px;top:' + (ty * 256 - (py - H / 2)) + 'px" src="https://tile.openstreetmap.org/' +
+        z + '/' + wx + '/' + ty + '.png">';
+    }
+  }
+  box.innerHTML = html;
+  $$("#mapTiles img").forEach(img => {
+    img.addEventListener("load", () => img.classList.add("ok"));
+    img.addEventListener("error", mapFail);
+  });
+}
+function initMap(){
+  const p = String(CONFIG.club.ll).split(",").map(Number);
+  if (p.length === 2 && isFinite(p[0]) && isFinite(p[1])) { MAP.lon = p[0]; MAP.lat = p[1]; }
+  const q = encodeURIComponent(CONFIG.club.mapQuery);
+  $("#yandexLink").href = "https://yandex.ru/maps/?text=" + q;
+  $("#yandexLink2").href = "https://yandex.ru/maps/?text=" + q;
+  $("#zoomIn").addEventListener("click", () => { if (MAP.zoom < 18) { MAP.zoom++; renderMap(); } });
+  $("#zoomOut").addEventListener("click", () => { if (MAP.zoom > 12) { MAP.zoom--; renderMap(); } });
+  let rt = null;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(renderMap, 200); });
+  renderMap();
+}
+
+/* ═════════ снег ═════════ */
+function snow(){
+  const box = document.createElement("div");
+  box.className = "snowbox";
+  box.setAttribute("aria-hidden", "true");
+  let html = "";
+  for (let i = 0; i < 26; i++) {
+    html += '<svg style="--x:' + (Math.random() * 100).toFixed(1) + 'vw;--s:' + (10 + Math.random() * 18).toFixed(0) +
+      'px;--o:' + (0.15 + Math.random() * 0.35).toFixed(2) + ';--d:' + (8 + Math.random() * 9).toFixed(1) +
+      's;--dl:-' + (Math.random() * 18).toFixed(1) + 's;--dx:' + (Math.random() * 160 - 80).toFixed(0) +
+      'px"><use href="#ic-snow"/></svg>';
+  }
+  box.innerHTML = html;
+  document.body.appendChild(box);
+}
+
+/* ═════════ тост ═════════ */
+let toastTimer = null;
+function toast(msg){
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 4200);
+}
+
+/* ═════════ события ═════════ */
+$("#joinForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("#nick").value.trim();
+  if (!$("#oath").checked || !name) return;
+  await saveMember(name);
+  $("#order").scrollIntoView({ behavior: "smooth" });
+});
+$("#submitOrder").addEventListener("click", saveOrder);
+$("#demoClose").addEventListener("click", () => { $("#demoBanner").hidden = true; });
+$("#chatForm").addEventListener("submit", e => { e.preventDefault(); saveChat(); });
+$("#adminLink").addEventListener("click", e => {
+  e.preventDefault();
+  if (amAdmin()) { setAdmin(false); toast("Режим Тайлера выключен."); }
+  else { $("#adminBox").hidden = false; $("#adminPinInput").value = ""; $("#adminPinInput").focus(); }
+});
+$("#adminCancel").addEventListener("click", () => { $("#adminBox").hidden = true; });
+function tryAdmin(){
+  const inp = $("#adminPinInput");
+  if (String(inp.value).trim() === CONFIG.club.adminPin) {
+    $("#adminBox").hidden = true;
+    $("#adminErr").hidden = true;
+    inp.value = "";
+    try { setAdmin(true); }
+    catch (e) { const pl = $("#adminPill"); if (pl) pl.hidden = false; }
+    toast("Режим Тайлера включён — суммы закупки видны.");
+    const z = $("#buy");
+    if (z) {
+      try { z.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e2) { z.scrollIntoView(); }
+      z.classList.remove("flash"); void z.offsetWidth; z.classList.add("flash");
+    }
+  } else {
+    $("#adminErr").hidden = false;
+    const card = $("#adminBox .card");
+    card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+  }
+}
+let lastTry = 0;
+function guardedTry(){ const now = Date.now(); if (now - lastTry < 400) return; lastTry = now; tryAdmin(); }
+$("#adminForm").addEventListener("submit", e => { e.preventDefault(); guardedTry(); });
+$("#adminLogin").addEventListener("click", guardedTry);
+$("#adminPinInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); guardedTry(); } });
+
+/* ═════════ старт ═════════ */
+$$(".nc").forEach(el => el.textContent = CONFIG.club.eventLabel);
+renderMenu();
+renderAll();
+renderChat();
+updateReplyStrip();
+snow();
+tick();
+setInterval(tick, 60000);
+initMap();
+/* вход по ссылке: index.html#admin-2912 (пин в адресе) — работает даже если модалка недоступна */
+if (location.hash.indexOf("#admin-") === 0 && location.hash.slice(7) === CONFIG.club.adminPin && !amAdmin()) setAdmin(true);
+console.log("Шашлыковский клуб · v6 · Firebase: " + (db ? "подключён (" + CONFIG.firebase.projectId + ")" : "демо-режим"));
+if (db) {
+  db.collection(M_COL).limit(1).get().catch(() => {
+    const b = $("#demoBanner");
+    if (b && b.hidden) {
+      b.hidden = false;
+      b.innerHTML = "<b>Firebase подключён, но правила Firestore запрещают доступ.</b> Открой консоль Firebase → Firestore Database → Rules, опубликуй правила из README (шаг 3) и обнови страницу.";
+    }
+  });
+}
+})();
+</script>
+</body>
+</html>
