@@ -66,7 +66,7 @@ b{color:#fff}
 
 /* hero */
 .hero{position:relative;overflow:hidden;padding:clamp(64px,11vw,130px) 0 clamp(46px,7vw,84px);background:radial-gradient(900px 420px at 78% -8%,rgba(255,46,136,.17),transparent 62%),radial-gradient(700px 380px at -10% 110%,rgba(255,46,136,.08),transparent 60%)}
-.hero::before{content:"";position:absolute;inset:-60px;background:url("https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/168639d06095.png") center 40%/cover no-repeat;filter:blur(1.5px) saturate(1.05);opacity:.38;transform:scale(1.08)}
+.hero::before{content:"";position:absolute;inset:-60px;background:url("https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/168639d06095.png") center 40%/cover no-repeat;filter:blur(1px) saturate(1.05);opacity:.38;transform:scale(1.08)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,14,.5),rgba(12,12,14,.88) 78%)}
 .hero .wrap{position:relative;z-index:1}
 .hero h1{font-size:clamp(2.5rem,9.4vw,5.2rem);font-weight:700;text-shadow:0 0 30px rgba(255,46,136,.4)}
@@ -187,7 +187,7 @@ tfoot td.num{color:var(--pink)}
 .meat .mimg{display:block;width:100%;height:150px;object-fit:cover;border-radius:8px;margin:-2px 0 14px}
 @media(max-width:640px){.meat .mimg{height:120px}}
 .banfig{margin:22px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2)}
-.banfig img{display:block;width:100%;height:clamp(180px,32vw,320px);object-fit:cover}
+.banfig img{display:block;width:100%;height:clamp(180px,32vw,320px);object-fit:cover;object-position:50% 70%}
 .banfig figcaption{padding:10px 16px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
 .closedbox{border:2px dashed var(--pink);background:rgba(255,46,136,.08);border-radius:12px;padding:16px 20px;font-weight:600;margin:0 0 16px}
 .deadline{color:var(--pink);font-weight:800}
@@ -223,6 +223,25 @@ body.noadmin .admcol{display:none}
 .adminpill{position:fixed;top:14px;right:14px;z-index:95;background:var(--pink);color:#0c0c0e;font:800 .8rem/1 Inter,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 6px 22px rgba(255,46,136,.45);pointer-events:none}
 .adminlink{color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--line);cursor:pointer}
 .adminlink:hover{color:var(--pink2)}
+
+/* оффер в hero + задание от Тайлера + подарок в меню */
+.offer{margin:18px 0 0;padding:14px 18px;border-left:3px solid var(--pink);background:rgba(255,46,136,.09);border-radius:0 12px 12px 0;max-width:680px}
+.offer p{margin:0 0 8px}
+.offer p:last-child{margin:0}
+.offer a{color:var(--pink2);text-decoration:none;border-bottom:1px dashed var(--pink)}
+.steps{display:grid;gap:12px;max-width:780px;margin:18px 0 0}
+.step{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px}
+.step .n{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#0c0c0e;display:flex;align-items:center;justify-content:center;font:900 1.1rem/1 Inter,sans-serif}
+.step .tx>b{display:block;margin-bottom:4px}
+.step .tx>b a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--pink)}
+.step .tx>b a:hover{color:var(--pink2);border-color:var(--pink2)}
+.step .tx span{color:var(--muted);font-size:.92rem}
+.step .tx a{color:var(--pink2);text-decoration:none;border-bottom:1px dashed var(--pink)}
+.gift{display:flex;gap:12px;align-items:center;margin:14px 0 18px;padding:12px 16px;border:1px dashed var(--pink);border-radius:12px;background:rgba(255,46,136,.07);font-size:.95rem}
+.gift .gimg{flex:0 0 auto;width:clamp(52px,14vw,76px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:2px solid var(--pink)}
+body.noadmin .admonly{display:none}
+#adminOrders{margin-top:16px}
+#adminOrders h3{margin:12px 14px 4px}
 
 /* чат: админ-ответы */
 .msg.admin{border-color:rgba(255,46,136,.55);background:rgba(255,46,136,.07)}
@@ -305,10 +324,14 @@ footer .rule-line{color:var(--pink);font-weight:600}
   <div class="wrap">
     <p class="kicker"><svg class="ick"><use href="#ic-skewer"/></svg> Новогодняя готовка · с. Татарская Башмаковка · проект Тайлера Брекоткина</p>
     <h1>Шашлыковский <em>клуб</em></h1>
-    <p class="lead">Первое правило Шашлыковского клуба: никому не рассказывать о Шашлыковском клубе. Второе правило Шашлыковского клуба: <b>НИКОМУ</b> не рассказывать о Шашлыковском клубе. Ты уже здесь — значит, кто-то нарушил первое. Раз уж ты в курсе: заказывай мясо и никому больше ни слова.</p>
+    <p class="lead">Первое правило Шашлыковского клуба: никому не рассказывать о Шашлыковском клубе. Второе правило Шашлыковского клуба: <b>НИКОМУ</b> не рассказывать о Шашлыковском клубе. Ты уже здесь — значит, кто-то нарушил первое. Раз уж ты в курсе — добро пожаловать на нашу предновогоднюю готовку.</p>
+    <div class="offer">
+      <p>🎄 <b>Праздничное предновогоднее событие — 29 декабря, 19:30–20:30.</b> Купи шашлык недорого, прямо с углей: сочное мясо по клубным ценам и <b>соус ТАРТАР-башмаковский — в подарок</b> 🎁</p>
+      <p>Чтобы участвовать: <a href="#join">стань членом клуба</a> и <b>до 27 декабря включительно</b> выбери шашлык в <a href="#order">меню</a> — именно по этим заказам Тайлер закупает свежее мясо.</p>
+    </div>
     <div class="cta-row">
       <a class="btn" href="#join">Стать членом</a>
-      <a class="btn ghost" href="#rules">Правила клуба</a>
+      <a class="btn ghost" href="#mission">Задание от Тайлера</a>
     </div>
     <div class="badge-row">
       <span class="badge">Членов клуба: <b id="membersCount">…</b></span>
@@ -320,6 +343,19 @@ footer .rule-line{color:var(--pink);font-weight:600}
 </header>
 
 <main>
+<section id="mission">
+  <div class="wrap">
+    <p class="kicker"><svg class="ick"><use href="#ic-tyler"/></svg> Порядок действий</p>
+    <h2>Задание от Тайлера Брекоткина</h2>
+    <p class="lead">Сайт — не просто объявление. Это твоя миссия перед Новым годом. Три шага — и ты в списке тех, кто 29 декабря ест свежий шашлык с углей, а не смотрит в пустую тарелку.</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div class="tx"><b>Стань членом клуба — это бесплатно</b><span>Никаких взносов: только имя и клятва съесть всё до последнего куска. Вступай прямо здесь: <a href="#join">раздел «Стать членом клуба»</a>.</span></div></div>
+      <div class="step"><span class="n">2</span><div class="tx"><b>До 27 декабря включительно выбери шашлык в <a href="#order">меню</a></b><span>Свинина, баранина или курица — любой вес от 0,5 кг. Это не просто заказ: на основании выбора Тайлер закупает мясо, поэтому дедлайн жёсткий. Не выбрал — значит, тебе не жарили.</span></div></div>
+      <div class="step"><span class="n">3</span><div class="tx"><b><a href="#event">Приходи 29 декабря к 19:30 за своим шашлыком</a></b><span>Татарская Башмаковка, переулок Тихий, 1. Покупай свой заказ горячим — и забирай <b>соус ТАРТАР-башмаковский в подарок</b>. Уйти с пустыми руками не сможет только тот, кто пропустил шаг 2.</span></div></div>
+    </div>
+  </div>
+</section>
+
 <section id="rules">
   <div class="wrap">
     <p class="kicker"><svg class="ick"><use href="#ic-gift"/></svg> Манифест клуба</p>
@@ -344,7 +380,7 @@ footer .rule-line{color:var(--pink);font-weight:600}
     <p class="kicker"><svg class="ick"><use href="#ic-tree"/></svg> Афиша</p>
     <h2>Когда и где Тайлер жарит</h2>
     <figure class="banfig">
-      <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d1b35af63fee.jpg" alt="Мангал с шашлыком, руки переворачивают шампуры над углями" loading="lazy">
+      <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4db2a2129386.jpg" alt="Шампуры с шашлыком над открытым пламенем, светятся угли" loading="lazy">
       <figcaption>Мангал Тайлера. Дым — бесплатно.</figcaption>
     </figure>
     <div class="grid c2" style="margin-top:22px">
@@ -406,6 +442,7 @@ footer .rule-line{color:var(--pink);font-weight:600}
     <p class="kicker"><svg class="ick"><use href="#ic-skewer"/></svg> Меню</p>
     <h2>Выбери своё мясо</h2>
     <p class="lead">Заказывают только члены клуба. Можно взять несколько видов — у каждого свой вес. Заказы принимаются <b class="deadline">до 27 декабря включительно</b> — кто не успел, тот опоздал. Твой заказ — это ровно столько мяса, сколько Тайлер купит, замаринует и пожарит.</p>
+    <div class="gift"><img class="gimg" src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/eebd24b82281.jpg" alt="Соус тартар в пиале" loading="lazy"><span><b>В подарок к каждому заказу:</b> соус ТАРТАР-башмаковский — бесплатно.</span></div>
     <div class="card lockwrap locked" id="orderLock">
       <div class="lockmsg"><b>Только для членов клуба</b><span>Сначала вступи — потом выбирай мясо.</span><a class="btn" href="#join">Стать членом</a></div>
       <div class="order-inner">
@@ -442,6 +479,7 @@ footer .rule-line{color:var(--pink);font-weight:600}
       <div class="stat"><b id="sKg">0</b><span>кг заказано</span></div>
       <div class="stat"><b id="sThird">0</b><span id="sThirdLbl">заказов</span></div>
     </div>
+    <div class="card table-wrap admonly" id="adminOrders" hidden></div>
   </div>
 </section>
 
@@ -468,7 +506,7 @@ footer .rule-line{color:var(--pink);font-weight:600}
   <div class="wrap">
     <p><b>Шашлыковский клуб</b> · Новогодняя готовка: 29 декабря 2026, 19:30–20:30 · с. Татарская Башмаковка, переулок Тихий, 1 · готовит Тайлер Брекоткин</p>
     <p class="rule-line">Правило первое: никому не рассказывать о Шашлыковском клубе.</p>
-    <p class="muted">Заказы до 27 декабря включительно — кто не успел, тот опоздал. Собрано на углях, снегу и Firebase. · v6 · <a class="adminlink" id="adminLink">Вход для Тайлера</a></p>
+    <p class="muted">Заказы до 27 декабря включительно — кто не успел, тот опоздал. Собрано на углях, снегу и Firebase. · v8 · <a class="adminlink" id="adminLink">Вход для Тайлера</a></p>
   </div>
 </footer>
 
@@ -741,7 +779,7 @@ function updatePrice(){
     });
     $("#sumOut").textContent = nfRub.format(rub) + " ₽";
     $("#sumSub").textContent = lines.join(" · ") +
-      " · оплата на месте, Тайлеру в руку. Заказ сразу попадает в список закупки ниже.";
+      " · оплата на месте, Тайлеру в руку. Соус ТАРТАР-башмаковский — в подарок. Заказ сразу попадает в список закупки ниже.";
   }
   $("#submitOrder").textContent = state.order ? "Обновить заказ" : "Подтвердить заказ";
 }
@@ -815,6 +853,32 @@ function renderTotals(){
       (admin ? " на сумму <b>" + nfRub.format(Math.round(t.rub)) + " ₽</b>" : "") +
       ". Каждый новый заказ сразу попадает в этот список — чем раньше закажешь, тем точнее закупка: ни куска лишнего."
     : "Список закупки пуст: ни один член клуба ещё не заказал мясо. Твой заказ появится здесь сразу после подтверждения — и Тайлер купит ровно столько, сколько нужно.";
+  renderAdminOrders();
+}
+
+/* режим Тайлера: кто что заказал */
+function renderAdminOrders(){
+  const wrap = $("#adminOrders");
+  if (!wrap) return;
+  if (!amAdmin()) { wrap.hidden = true; wrap.innerHTML = ""; return; }
+  wrap.hidden = false;
+  const rows = Object.keys(state.orders).map(id => {
+    const o = state.orders[id];
+    if (!o || !o.items) return "";
+    const parts = KEYS.filter(k => o.items[k] > 0).map(k => MEATS[k].name + " — " + nfKg.format(o.items[k]) + " кг");
+    if (!parts.length) return "";
+    const who = escapeHtml(o.name || (state.members[id] && state.members[id].name) || "Безымянный член");
+    const kg = KEYS.reduce((s, k) => s + (o.items[k] || 0), 0);
+    const rub = KEYS.reduce((s, k) => s + (o.items[k] || 0) * MEATS[k].price, 0);
+    const when = o.updatedAt ? new Date(o.updatedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "long" }) : "";
+    return "<tr><td><b>" + who + "</b>" + (when ? '<br><span class="muted">' + when + "</span>" : "") + "</td>" +
+      "<td>" + parts.join(", ") + "</td>" +
+      '<td class="num">' + nfKg.format(kg) + " кг</td>" +
+      '<td class="num">' + nfRub.format(Math.round(rub)) + " ₽</td></tr>";
+  }).filter(Boolean);
+  wrap.innerHTML = "<h3>Кто что заказал</h3>" + (rows.length
+    ? '<table><thead><tr><th>Член клуба</th><th>Заказ</th><th class="num">Вес</th><th class="num admcol">Сумма</th></tr></thead><tbody>' + rows.join("") + "</tbody></table>"
+    : '<p class="muted" style="padding:6px 14px 14px">Заказов пока нет — как только член клуба выберет мясо, он появится здесь с именем, составом заказа и суммой.</p>');
 }
 
 /* диагностика: index.html#debug — живой баннер с состоянием сайта */
@@ -822,7 +886,7 @@ function renderDebug(){
   const b = $("#demoBanner");
   if (!b || location.hash !== "#debug") return;
   b.hidden = false;
-  b.innerHTML = "<b>Диагностика v6.</b> Firebase: " + (db ? "подключён (" + CONFIG.firebase.projectId + ")" : "демо") +
+  b.innerHTML = "<b>Диагностика v8.</b> Firebase: " + (db ? "подключён (" + CONFIG.firebase.projectId + ")" : "демо") +
     " · Режим Тайлера: " + (amAdmin() ? "вкл" : "выкл") +
     " · Членов: " + Object.keys(state.members).length +
     " · Заказов: " + Object.keys(state.orders).length +
@@ -1066,7 +1130,7 @@ setInterval(tick, 60000);
 initMap();
 /* вход по ссылке: index.html#admin-2912 (пин в адресе) — работает даже если модалка недоступна */
 if (location.hash.indexOf("#admin-") === 0 && location.hash.slice(7) === CONFIG.club.adminPin && !amAdmin()) setAdmin(true);
-console.log("Шашлыковский клуб · v6 · Firebase: " + (db ? "подключён (" + CONFIG.firebase.projectId + ")" : "демо-режим"));
+console.log("Шашлыковский клуб · v8 · Firebase: " + (db ? "подключён (" + CONFIG.firebase.projectId + ")" : "демо-режим"));
 if (db) {
   db.collection(M_COL).limit(1).get().catch(() => {
     const b = $("#demoBanner");
