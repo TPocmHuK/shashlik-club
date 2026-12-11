@@ -46,20 +46,25 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E")}
 ::selection{background:var(--pink);color:#0c0c0e}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0c0c0e}
+::-webkit-scrollbar-thumb{background:#26262c;border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:var(--pink)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
 section{padding:clamp(52px,8vw,96px) 0;scroll-margin-top:16px}
 h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;line-height:1.06;margin:0 0 .45em;letter-spacing:.02em}
 h2{font-size:clamp(1.7rem,4.8vw,2.7rem)}
+h2::after{content:"";display:block;width:72px;height:3px;margin-top:12px;border-radius:2px;background:linear-gradient(90deg,var(--pink),transparent);box-shadow:0 0 14px rgba(255,46,136,.55)}
 h3{font-size:1.25rem}
 p{margin:.4em 0 .8em}
 a{color:var(--pink2)}
-.kicker{color:var(--pink);font:800 .76rem/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin:0 0 14px}
+.kicker{color:var(--pink);font:800 .76rem/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin:0 0 14px;text-shadow:0 0 12px rgba(255,46,136,.45)}
 .lead{color:var(--muted);max-width:660px}
 .muted{color:var(--muted)}
 b{color:#fff}
 
 /* бегущая строка */
-.marquee{overflow:hidden;background:#101013;border-top:1px solid var(--pink);border-bottom:1px solid var(--pink)}
+.marquee{overflow:hidden;background:#101013;border-top:1px solid var(--pink);border-bottom:1px solid var(--pink);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .marquee-inner{display:flex;width:max-content;animation:tape 26s linear infinite}
 .marquee-inner span{white-space:nowrap;padding:9px 0;color:var(--pink);font:800 .74rem/1 Inter,sans-serif;letter-spacing:.26em;text-transform:uppercase}
 @keyframes tape{to{transform:translateX(-50%)}}
@@ -70,17 +75,19 @@ b{color:#fff}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,14,.5),rgba(12,12,14,.88) 78%)}
 .hero .wrap{position:relative;z-index:1}
 .hero h1{font-size:clamp(2.5rem,9.4vw,5.2rem);font-weight:700;text-shadow:0 0 30px rgba(255,46,136,.4)}
-.hero h1 em{font-style:normal;color:var(--pink)}
+.hero h1 em{font-style:normal;color:var(--pink);animation:neon 3.4s infinite}
+@keyframes neon{0%,91%,95%,100%{text-shadow:0 0 10px rgba(255,46,136,.7),0 0 34px rgba(255,46,136,.42)}93%,97%{text-shadow:0 0 4px rgba(255,46,136,.28)}}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 30px}
 .badge-row{display:flex;flex-wrap:wrap;gap:10px}
 .badge{border:1px solid var(--line);background:rgba(20,20,23,.7);padding:9px 15px;border-radius:999px;color:var(--muted);font-size:.85rem}
 .badge b{color:var(--ink);font-weight:600}
 
 /* кнопки */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;border:2px solid var(--pink);background:var(--pink);color:#0c0c0e;font:800 1rem/1 Inter,sans-serif;padding:16px 28px;border-radius:6px;box-shadow:6px 6px 0 rgba(255,46,136,.25);transition:transform .15s,box-shadow .15s;text-decoration:none;text-transform:uppercase;letter-spacing:.04em}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 rgba(255,46,136,.32)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;border:2px solid var(--pink);background:linear-gradient(135deg,#ff2e88,#ff5fa8);color:#0c0c0e;font:800 1rem/1 Inter,sans-serif;padding:16px 28px;border-radius:6px;box-shadow:6px 6px 0 rgba(255,46,136,.25),0 0 18px rgba(255,46,136,.22);transition:transform .15s,box-shadow .15s;text-decoration:none;text-transform:uppercase;letter-spacing:.04em}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 rgba(255,46,136,.32),0 0 30px rgba(255,46,136,.32)}
 .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(255,46,136,.25)}
 .btn.ghost{background:transparent;color:var(--pink);box-shadow:6px 6px 0 rgba(255,46,136,.12)}
+.btn.ghost:hover{background:rgba(255,46,136,.12)}
 .btn.small{padding:11px 18px;font-size:.82rem;box-shadow:4px 4px 0 rgba(255,46,136,.15)}
 .btn:focus-visible{outline:3px solid var(--pink2);outline-offset:3px}
 .btn[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
@@ -100,7 +107,8 @@ b{color:#fff}
 /* сетки и карточки */
 .grid{display:grid;gap:clamp(14px,2.4vw,22px)}
 @media(min-width:780px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
-.card{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:clamp(18px,3vw,28px)}
+.card{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:clamp(18px,3vw,28px);transition:border-color .2s,transform .2s,box-shadow .2s}
+@media(hover:hover){.card:hover{border-color:rgba(255,46,136,.45);transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.35)}}
 .card h3{margin-top:0}
 
 /* карта */
@@ -125,7 +133,7 @@ input[type="text"]{width:100%;background:#0f0f12;border:2px solid var(--line);bo
 input[type="text"]:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,46,136,.15)}
 .check{display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:.92rem;margin:0 0 20px;cursor:pointer}
 .check input{width:20px;height:20px;margin-top:1px;accent-color:var(--pink);flex:none}
-.soap{max-width:430px;background:linear-gradient(150deg,var(--soap1),var(--soap2));color:#240a18;border-radius:16px;padding:clamp(20px,3vw,30px);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),10px 10px 0 rgba(255,46,136,.22);transform:rotate(-1.2deg)}
+.soap{position:relative;max-width:430px;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.4) 47%,transparent 55%),linear-gradient(150deg,var(--soap1),var(--soap2));color:#240a18;border-radius:16px;padding:clamp(20px,3vw,30px);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),10px 10px 0 rgba(255,46,136,.22);transform:rotate(-1.2deg)}
 .soap .num{float:right;font:700 .9rem/1 Oswald,sans-serif;letter-spacing:.12em;background:#240a18;color:var(--soap1);padding:7px 12px;border-radius:6px}
 .soap .brand{font:700 .78rem/1.4 Oswald,sans-serif;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
 .soap .mname{font:700 clamp(1.4rem,4vw,1.9rem)/1.15 Oswald,sans-serif;text-transform:uppercase;margin:18px 0 8px;text-shadow:0 1px 0 rgba(255,255,255,.6)}
@@ -139,14 +147,14 @@ input[type="text"]:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 
 .lockwrap:not(.locked) .lockmsg{display:none}
 .lockmsg b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:1.2rem;color:#fff}
 .meat{position:relative;display:block;width:100%;text-align:left;cursor:pointer;border:2px solid var(--line);border-radius:12px;padding:20px;background:var(--bg2);color:var(--ink);font:400 16px/1.5 Inter,sans-serif;transition:border-color .15s,box-shadow .15s,transform .15s}
-.meat:hover{border-color:var(--pink2);transform:translateY(-2px)}
+.meat:hover{border-color:var(--pink2);transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.4)}
 .meat:focus-visible{outline:3px solid var(--pink2);outline-offset:3px}
 .meat.sel{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 12px 34px rgba(255,46,136,.14)}
 .meat .mark{position:absolute;top:14px;left:16px;color:var(--pink);font-weight:800;opacity:0}
 .meat.sel .mark{opacity:1}
 .meat .cut{display:block;color:var(--pink2);font:800 .72rem/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
 .meat .mname{display:block;font:700 1.35rem/1 Oswald,sans-serif;text-transform:uppercase}
-.meat .mprice{display:block;font:700 1.5rem/1 Oswald,sans-serif;margin-top:12px}
+.meat .mprice{display:inline-block;font:700 1.4rem/1 Oswald,sans-serif;margin-top:12px;padding:8px 14px;border-radius:8px;background:rgba(255,46,136,.14);border:1px solid rgba(255,46,136,.4);color:#fff}
 .meat .mprice small{font:600 .82rem/1 Inter,sans-serif;color:var(--muted)}
 .meat .mdesc{display:block;color:var(--muted);font-size:.9rem;margin-top:10px}
 .orderline{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:26px 0 18px}
@@ -159,10 +167,11 @@ input[type="text"]:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:9px 15px;font:600 .85rem/1 Inter,sans-serif;cursor:pointer}
 .chip:hover,.chip.on{border-color:var(--pink);color:var(--pink)}
-.total-box{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between;border:2px dashed var(--pink);background:rgba(255,46,136,.06);border-radius:12px;padding:18px 22px;margin:6px 0 20px}
-.total-box .cap{color:var(--muted);font:600 .82rem/1.4 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-.total-box .sum{font:700 clamp(1.9rem,6vw,2.7rem)/1 Oswald,sans-serif;color:#fff}
-.total-box .sub{width:100%;color:var(--muted);font-size:.88rem}
+.total-box{display:block;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#15151a,#0f0f12);padding:18px 22px 16px;margin:6px 0 20px}
+.total-box .cap{display:block;color:var(--pink);font:800 .74rem/1.4 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+.total-box .sum{display:block;font:700 clamp(1.9rem,6vw,2.7rem)/1 Oswald,sans-serif;color:#fff;margin:0 0 12px}
+.total-box .sub{display:block;color:var(--muted);font:500 .84rem/1.75 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;white-space:pre-line}
+.total-box .rbar{display:block;height:26px;margin-top:14px;border-top:1px dashed var(--line);background:repeating-linear-gradient(90deg,rgba(236,236,238,.65) 0 2px,transparent 2px 5px);opacity:.55}
 .order-status{color:var(--ok);font-weight:600}
 .actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 
@@ -184,13 +193,14 @@ tfoot td.num{color:var(--pink)}
 @media(max-width:560px){.stats{gap:8px}.stat{padding:12px 6px}}
 
 /* картинки в меню и баннер */
-.meat .mimg{display:block;width:100%;height:150px;object-fit:cover;border-radius:8px;margin:-2px 0 14px}
+.meat .mimg{display:block;width:100%;height:150px;object-fit:cover;border-radius:8px;margin:-2px 0 14px;clip-path:inset(0 round 8px);transition:transform .25s}
+@media(hover:hover){.meat:hover .mimg{transform:scale(1.05)}}
 @media(max-width:640px){.meat .mimg{height:120px}}
 .banfig{margin:22px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2)}
 .banfig img{display:block;width:100%;height:clamp(180px,32vw,320px);object-fit:cover;object-position:50% 70%}
 .banfig figcaption{padding:10px 16px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
 .closedbox{border:2px dashed var(--pink);background:rgba(255,46,136,.08);border-radius:12px;padding:16px 20px;font-weight:600;margin:0 0 16px}
-.deadline{color:var(--pink);font-weight:800}
+.deadline{color:var(--pink);font-weight:800;text-shadow:0 0 12px rgba(255,46,136,.5)}
 
 /* чат клуба */
 .chatlog{display:grid;gap:12px;margin:0 0 18px;max-height:440px;overflow-y:auto;padding-right:4px}
@@ -225,13 +235,21 @@ body.noadmin .admcol{display:none}
 .adminlink:hover{color:var(--pink2)}
 
 /* оффер в hero + задание от Тайлера + подарок в меню */
-.offer{margin:18px 0 0;padding:14px 18px;border-left:3px solid var(--pink);background:rgba(255,46,136,.09);border-radius:0 12px 12px 0;max-width:680px}
-.offer p{margin:0 0 8px}
-.offer p:last-child{margin:0}
+.offer{position:relative;max-width:680px;margin:22px 0 0;border:1px solid rgba(255,46,136,.55);border-radius:12px;background:linear-gradient(180deg,rgba(255,46,136,.14),rgba(255,46,136,.05));box-shadow:8px 8px 0 rgba(255,46,136,.14)}
+.offer::before,.offer::after{content:"";position:absolute;bottom:30px;width:20px;height:20px;border-radius:50%;background:#0e0e11;border:1px solid rgba(255,46,136,.55);box-shadow:inset 0 2px 4px rgba(0,0,0,.55)}
+.offer::before{left:-10px}
+.offer::after{right:-10px}
+.tk-head{display:flex;justify-content:space-between;gap:12px;padding:11px 18px;border-bottom:1px dashed rgba(255,46,136,.5);color:var(--pink);font:800 .72rem/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.tk-body{padding:14px 18px 4px}
+.tk-body p{margin:0 0 10px}
+.tk-body p:last-child{margin:0}
+.tk-bar{height:26px;margin:10px 18px 14px;border-top:1px dashed rgba(255,46,136,.5);background:repeating-linear-gradient(90deg,rgba(236,236,238,.7) 0 2px,transparent 2px 4px,rgba(236,236,238,.7) 4px 5px,transparent 5px 9px);opacity:.75}
 .offer a{color:var(--pink2);text-decoration:none;border-bottom:1px dashed var(--pink)}
 .steps{display:grid;gap:12px;max-width:780px;margin:18px 0 0}
-.step{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px}
-.step .n{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#0c0c0e;display:flex;align-items:center;justify-content:center;font:900 1.1rem/1 Inter,sans-serif}
+.step{position:relative;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s,transform .2s}
+.step::before{content:"";position:absolute;inset:0;background:radial-gradient(150px 70px at 0% 0%,rgba(255,46,136,.13),transparent 70%);pointer-events:none}
+.step .n{position:relative;flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#0c0c0e;display:flex;align-items:center;justify-content:center;font:900 1.1rem/1 Inter,sans-serif;box-shadow:0 0 0 4px rgba(255,46,136,.16),0 0 18px rgba(255,46,136,.45)}
+@media(hover:hover){.step:hover{border-color:rgba(255,46,136,.5);transform:translateX(4px)}}
 .step .tx>b{display:block;margin-bottom:4px}
 .step .tx>b a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--pink)}
 .step .tx>b a:hover{color:var(--pink2);border-color:var(--pink2)}
@@ -261,7 +279,8 @@ body.noadmin .admonly{display:none}
 @keyframes snowfall{0%{transform:translate(0,0)}100%{transform:translate(var(--dx),115vh) rotate(320deg)}}
 
 /* футер, тост, демо-баннер */
-footer{border-top:1px solid var(--line);padding:36px 0 140px;color:var(--muted);font-size:.86rem}
+footer{position:relative;border-top:1px solid var(--line);padding:36px 0 140px;color:var(--muted);font-size:.86rem}
+footer::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--pink) 50%,transparent)}
 footer .rule-line{color:var(--pink);font-weight:600}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--pink);color:#0c0c0e;font:800 .95rem/1.4 Inter,sans-serif;padding:15px 24px;border-radius:8px;z-index:70;transition:.35s;max-width:min(92vw,480px);text-align:center;box-shadow:0 14px 40px rgba(255,46,136,.35)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -274,6 +293,7 @@ footer .rule-line{color:var(--pink);font-weight:600}
   .marquee-inner{animation:none}
   .rule{animation:none;opacity:1;transform:none}
   .snowbox{display:none}
+  .hero h1 em{animation:none}
 }
 </style>
 </head>
@@ -326,8 +346,12 @@ footer .rule-line{color:var(--pink);font-weight:600}
     <h1>Шашлыковский <em>клуб</em></h1>
     <p class="lead">Первое правило Шашлыковского клуба: никому не рассказывать о Шашлыковском клубе. Второе правило Шашлыковского клуба: <b>НИКОМУ</b> не рассказывать о Шашлыковском клубе. Ты уже здесь — значит, кто-то нарушил первое. Раз уж ты в курсе — добро пожаловать на нашу предновогоднюю готовку.</p>
     <div class="offer">
-      <p>🎄 <b>Праздничное предновогоднее событие — 29 декабря, 19:30–20:30.</b> Купи шашлык недорого, прямо с углей: сочное мясо по клубным ценам и <b>соус ТАРТАР-башмаковский — в подарок</b> 🎁</p>
-      <p>Чтобы участвовать: <a href="#join">стань членом клуба</a> и <b>до 27 декабря включительно</b> выбери шашлык в <a href="#order">меню</a> — именно по этим заказам Тайлер закупает свежее мясо.</p>
+      <div class="tk-head"><span>Билет члена клуба</span><span>29.12 · 19:30</span></div>
+      <div class="tk-body">
+        <p>🎄 <b>Праздничное предновогоднее событие — 29 декабря, 19:30–20:30.</b> Купи шашлык недорого, прямо с углей: сочное мясо по клубным ценам и <b>соус ТАРТАР-башмаковский — в подарок</b> 🎁</p>
+        <p>Чтобы участвовать: <a href="#join">стань членом клуба</a> и <b>до 27 декабря включительно</b> выбери шашлык в <a href="#order">меню</a> — именно по этим заказам Тайлер закупает свежее мясо.</p>
+      </div>
+      <div class="tk-bar" aria-hidden="true"></div>
     </div>
     <div class="cta-row">
       <a class="btn" href="#join">Стать членом</a>
@@ -449,9 +473,10 @@ footer .rule-line{color:var(--pink);font-weight:600}
         <div class="closedbox" id="orderClosed" hidden>Приём заказов закончился: 27 декабря истекло. Кто не успел — тот опоздал.</div>
         <div class="grid c3" id="meatGrid" aria-label="Выбери мясо"></div>
         <div class="total-box" id="totalBox" hidden>
-          <span class="cap">С тебя в день готовки</span>
+          <span class="cap">Чек клуба · оплата на месте</span>
           <span class="sum" id="sumOut">0 ₽</span>
           <span class="sub" id="sumSub"></span>
+          <span class="rbar" aria-hidden="true"></span>
         </div>
         <div class="actions">
           <button class="btn" type="button" id="submitOrder" disabled>Подтвердить заказ</button>
@@ -506,7 +531,7 @@ footer .rule-line{color:var(--pink);font-weight:600}
   <div class="wrap">
     <p><b>Шашлыковский клуб</b> · Новогодняя готовка: 29 декабря 2026, 19:30–20:30 · с. Татарская Башмаковка, переулок Тихий, 1 · готовит Тайлер Брекоткин</p>
     <p class="rule-line">Правило первое: никому не рассказывать о Шашлыковском клубе.</p>
-    <p class="muted">Заказы до 27 декабря включительно — кто не успел, тот опоздал. Собрано на углях, снегу и Firebase. · v8 · <a class="adminlink" id="adminLink">Вход для Тайлера</a></p>
+    <p class="muted">Заказы до 27 декабря включительно — кто не успел, тот опоздал. Собрано на углях, снегу и Firebase. · v9 · <a class="adminlink" id="adminLink">Вход для Тайлера</a></p>
   </div>
 </footer>
 
@@ -778,8 +803,8 @@ function updatePrice(){
       lines.push(m.name + " — " + nfKg.format(kg) + " кг × " + nfRub.format(m.price) + " ₽ = " + nfRub.format(s) + " ₽");
     });
     $("#sumOut").textContent = nfRub.format(rub) + " ₽";
-    $("#sumSub").textContent = lines.join(" · ") +
-      " · оплата на месте, Тайлеру в руку. Соус ТАРТАР-башмаковский — в подарок. Заказ сразу попадает в список закупки ниже.";
+    $("#sumSub").textContent = lines.join("\n") +
+      "\n· · ·\nоплата на месте, Тайлеру в руку\n🎁 соус ТАРТАР-башмаковский — в подарок\nзаказ сразу попадает в список закупки ниже";
   }
   $("#submitOrder").textContent = state.order ? "Обновить заказ" : "Подтвердить заказ";
 }
@@ -886,7 +911,7 @@ function renderDebug(){
   const b = $("#demoBanner");
   if (!b || location.hash !== "#debug") return;
   b.hidden = false;
-  b.innerHTML = "<b>Диагностика v8.</b> Firebase: " + (db ? "подключён (" + CONFIG.firebase.projectId + ")" : "демо") +
+  b.innerHTML = "<b>Диагностика v9.</b> Firebase: " + (db ? "подключён (" + CONFIG.firebase.projectId + ")" : "демо") +
     " · Режим Тайлера: " + (amAdmin() ? "вкл" : "выкл") +
     " · Членов: " + Object.keys(state.members).length +
     " · Заказов: " + Object.keys(state.orders).length +
@@ -1130,7 +1155,7 @@ setInterval(tick, 60000);
 initMap();
 /* вход по ссылке: index.html#admin-2912 (пин в адресе) — работает даже если модалка недоступна */
 if (location.hash.indexOf("#admin-") === 0 && location.hash.slice(7) === CONFIG.club.adminPin && !amAdmin()) setAdmin(true);
-console.log("Шашлыковский клуб · v8 · Firebase: " + (db ? "подключён (" + CONFIG.firebase.projectId + ")" : "демо-режим"));
+console.log("Шашлыковский клуб · v9 · Firebase: " + (db ? "подключён (" + CONFIG.firebase.projectId + ")" : "демо-режим"));
 if (db) {
   db.collection(M_COL).limit(1).get().catch(() => {
     const b = $("#demoBanner");
